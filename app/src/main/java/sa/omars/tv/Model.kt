@@ -69,12 +69,33 @@ object Defaults {
         Channel("إذاعة الرياض", "إذاعة", K + "sbrksariyadhradiolive/ksariyadhradio/playlist.m3u8", "audio"),
         Channel("إذاعة جدة", "إذاعة", K + "sbrksajeddahradiolive/ksajeddahradio/playlist.m3u8", "audio"),
         Channel("إذاعة الإخبارية", "إذاعة", K + "sbrksaikhbariyaradiolive/srpikhbariyaradio/playlist.m3u8", "audio"),
+        Channel("المنشاوي", "إذاعة", Q + "mohammed_siddiq_alminshawi", "audio"),
+        Channel("المنشاوي (مجوّد)", "إذاعة", Q + "mohammed_siddiq_alminshawi_mojawwad", "audio"),
+        Channel("بدر التركي", "إذاعة", Q + "badr_alturki", "audio"),
         Channel("ترتيل متواصل", "إذاعة", Q + "tarateel", "audio"),
-        Channel("ماهر المعيقلي", "إذاعة", Q + "maher_almuaiqly", "audio"),
+        Channel("السكينة (تلاوات هادئة)", "إذاعة", Q + "sakeenah", "audio"),
+        Channel("ماهر المعيقلي", "إذاعة", Q + "maher_al_meaqli", "audio"),
         Channel("ياسر الدوسري", "إذاعة", Q + "yasser_aldosari", "audio"),
         Channel("فارس عباد", "إذاعة", Q + "fares_abbad", "audio"),
         Channel("عبدالباسط عبدالصمد", "إذاعة", Q + "abdulbasit_abdulsamad", "audio"),
-        Channel("تفسير القرآن", "إذاعة", Q + "tafseer", "audio")
+        Channel("عبدالباسط (مجوّد)", "إذاعة", Q + "abdulbasit_abdulsamad_mojawwad", "audio"),
+        Channel("محمود خليل الحصري", "إذاعة", Q + "mahmoud_khalil_alhussary", "audio"),
+        Channel("مشاري العفاسي", "إذاعة", Q + "mishary_alafasi", "audio"),
+        Channel("سعود الشريم", "إذاعة", Q + "saud_alshuraim", "audio"),
+        Channel("عبدالرحمن السديس", "إذاعة", Q + "abdulrahman_alsudaes", "audio"),
+        Channel("سعد الغامدي", "إذاعة", Q + "saad_alghamdi", "audio"),
+        Channel("ناصر القطامي", "إذاعة", Q + "nasser_alqatami", "audio"),
+        Channel("تفسير القرآن", "إذاعة", Q + "tafseer", "audio"),
+        Channel("تفسير مختصر", "إذاعة", Q + "mukhtasartafsir", "audio"),
+        Channel("في ظلال السيرة النبوية", "إذاعة", Q + "fi_zilal_alsiyra", "audio"),
+        Channel("مختصر السيرة النبوية", "إذاعة", Q + "almukhtasar_fi_alsiyra", "audio"),
+        Channel("قصص الصحابة", "إذاعة", Q + "sahabah", "audio"),
+        Channel("فتاوى", "إذاعة", Q + "fatwa", "audio"),
+        Channel("اختيارات ابن باز الفقهية", "إذاعة", Q + "alaikhtiarat_alfiqhayh_bin_baz", "audio"),
+        Channel("الرقية الشرعية", "إذاعة", Q + "roqiah", "audio"),
+        Channel("أذكار الصباح", "إذاعة", Q + "athkar_sabah", "audio"),
+        Channel("أذكار المساء", "إذاعة", Q + "athkar_masa", "audio"),
+        Channel("إذاعة القرآن الكريم (القاهرة)", "إذاعة", "https://stream.radiojar.com/8s5u5tpdtwzuv", "audio")
     )
 }
 
@@ -163,13 +184,18 @@ object Store {
         s.load(sp.getString("settings", null))
         tv = readList("tv") ?: Defaults.tv()
         radio = readList("radio") ?: Defaults.radio()
-        if (sp.getInt("defv", 0) < 5) {
+        if (sp.getInt("defv", 0) < 6) {
             for (d in Defaults.tv()) {
                 val e = tv.firstOrNull { it.n == d.n }
                 if (e == null) tv.add(d)
                 else if (d.n in FIXED) { e.u = d.u; e.t = d.t; e.fb = d.fb }
             }
-            sp.edit().putInt("defv", 5).apply()
+            for (d in Defaults.radio()) {
+                val e = radio.firstOrNull { it.n == d.n }
+                if (e == null) radio.add(d)
+            }
+            radio.firstOrNull { it.n == "ماهر المعيقلي" }?.u = Q + "maher_al_meaqli"
+            sp.edit().putInt("defv", 6).apply()
             saveLists()
         }
     }
